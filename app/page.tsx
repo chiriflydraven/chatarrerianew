@@ -19,7 +19,7 @@ const visuals = [
 
 const gallery = [
   { src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80', title: 'Vaciado de viviendas', text: 'Pisos, herencias, alquileres y viviendas con muebles o enseres.' },
-  { src: 'https://images.unsplash.com/photo-1600518464441-9306b00c4b8c?auto=format&fit=crop&w=1200&q=80', title: 'Portes y mudanzas', text: 'Traslado de muebles, cajas y objetos voluminosos.' },
+  { src: 'https://images.unsplash.com/photo-1600518464441-7d8e1351809f?auto=format&fit=crop&w=1200&q=80', title: 'Portes y mudanzas', text: 'Traslado de muebles, cajas y objetos voluminosos.' },
   { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=80', title: 'Material metálico', text: 'Clasificación de metales, hierro, aluminio y cobre.' },
   { src: 'https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf?auto=format&fit=crop&w=1200&q=80', title: 'Naves y almacenes', text: 'Retirada de material acumulado, maquinaria y chatarra.' }
 ]
