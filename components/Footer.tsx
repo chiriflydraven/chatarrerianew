@@ -9,7 +9,7 @@ export function Footer() {
         <div>
           <h2>Chatarrero 24h Madrid</h2>
           <p>{site.description}</p>
-          <p><strong>{site.phoneDisplay}</strong><br />{site.email}<br />{site.address}<br />{site.hours}</p>
+          <p><strong><a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a></strong><br /><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">Contactar por WhatsApp</a><br />{site.address}<br />{site.hours}</p>
         </div>
         <div>
           <h3>Servicios</h3>
