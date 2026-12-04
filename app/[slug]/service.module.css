@@ -1,0 +1,21 @@
+.pickupLink {
+  color: var(--green);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 920px) {
+  .pickupHero {
+    padding-top: 40px;
+  }
+
+  .pickupActions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pickupActions a {
+    min-height: 48px;
+  }
+}
