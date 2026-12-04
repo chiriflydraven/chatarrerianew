@@ -193,11 +193,34 @@ export const services = [
   },
   {
     slug: 'precios-chatarra',
-    title: 'Precios de chatarra en Madrid',
+    title: 'Precio de la chatarra por kilo en Madrid',
     shortTitle: 'Precios de chatarra',
-    description: 'Página informativa sobre factores que influyen en el precio de la chatarra: tipo de metal, pureza, cantidad, acceso, transporte y cotización.',
-    intent: 'precios chatarra Madrid',
-    bullets: ['No hay precio cerrado sin valorar', 'Depende de material y cantidad', 'Envía fotos para orientación']
+    description: 'Descubre de qué depende el precio por kilo del cobre, el aluminio y el hierro en Madrid. Pide una valoración por WhatsApp con fotos y cantidad aproximada.',
+    intent: 'Venta de chatarra en Madrid',
+    bullets: ['El precio varía según el metal, su estado y su peso', 'La recogida se valora según el volumen y el acceso'],
+    quote: {
+      image: '/images/compra-metales-madrid.svg',
+      shareImage: '/images/precios-chatarra.jpg',
+      instructions: 'Para valorar tu chatarra, envíanos fotos, el tipo de metal, la cantidad aproximada y el municipio. Si necesitas recogida, cuéntanos cómo es el acceso.',
+      button: 'Pedir valoración por WhatsApp',
+      factors: [
+        { label: 'Cobre y cable de cobre', href: '/compra-metales/cobre', detail: 'No se valora igual el cobre limpio que el cable con funda o el cobre mezclado con otros materiales. Si es cable, indica si conserva el aislamiento.' },
+        { label: 'Aluminio', href: '/compra-metales/aluminio', detail: 'Indica si tienes perfiles, chapas, ventanas o piezas mezcladas con otros materiales. En una ventana, ayuda saber si todavía lleva vidrio o herrajes.' },
+        { label: 'Hierro y acero', href: '/compra-metales/hierro', detail: 'Describe el tipo de piezas y el peso aproximado. Para estructuras, maquinaria o piezas grandes, añade medidas y detalles del acceso.' }
+      ],
+      faqs: [
+        { question: '¿Cuánto se paga hoy por un kilo de chatarra?', answer: 'No hay un precio único por kilo. La valoración depende del metal, su estado, el peso y la cotización. Envíanos fotos y la cantidad aproximada para consultar una valoración actual.' },
+        { question: '¿Puedo pedir una valoración sin saber el peso exacto?', answer: 'Sí. Si no puedes pesar el material, envía fotos e indica cuántas piezas tienes y sus medidas aproximadas. El peso estimado ayuda a orientar la valoración.' },
+        { question: '¿La recogida a domicilio influye en la valoración?', answer: 'Sí. Indica el municipio, si hay escaleras o ascensor y si se puede acercar un vehículo. El volumen y el acceso influyen en el coste de la recogida.' }
+      ],
+      message: [
+        'Hola, quiero una valoración de mi chatarra.',
+        'Tipo de metal:',
+        'Cantidad aproximada:',
+        'Municipio:',
+        '¿Necesito recogida?:'
+      ].join('\n')
+    }
   },
   {
     slug: 'contacto',
