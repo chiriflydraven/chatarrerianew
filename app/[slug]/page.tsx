@@ -3,8 +3,17 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Breadcrumbs, breadcrumbSchema } from '@/components/Breadcrumbs'
 import { JsonLd } from '@/components/JsonLd'
+import { TrackedLink } from '@/components/TrackedLink'
 import { services, site, zones } from '@/data/site'
 import { faqSchema, serviceSchema } from '@/lib/seo'
+import styles from './service.module.css'
+
+const pickupSlug = 'recogida-chatarra-madrid'
+const pickupCopy = {
+  title: 'Recogida de chatarra a domicilio en Madrid',
+  description: 'Recogemos chatarra y metales a domicilio en Madrid, San Fernando de Henares, Coslada y el Corredor del Henares. Llama para consultar disponibilidad o envía fotos por WhatsApp.'
+}
+const pickupTracking = { location: 'service_hero' }
 
 const photoByIntent: Record<string, string> = {
   chatarra: 'https://source.unsplash.com/1600x900/?scrap-metal,recycling,truck',
@@ -33,11 +42,12 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const service = services.find((item) => item.slug === params.slug)
   if (!service) return {}
+  const { title, description } = service.slug === pickupSlug ? pickupCopy : service
   return {
-    title: service.title,
-    description: service.description,
+    title,
+    description,
     alternates: { canonical: `/${service.slug}` },
-    openGraph: { title: service.title, description: service.description, url: `${site.url}/${service.slug}`, type: 'website', images: [{ url: service.quote ? `${site.url}${service.quote.shareImage}` : servicePhoto(service) }] },
+    openGraph: { title, description, url: `${site.url}/${service.slug}`, type: 'website', images: [{ url: service.quote ? `${site.url}${service.quote.shareImage}` : servicePhoto(service) }] },
     ...(service.quote ? { twitter: { card: 'summary_large_image', title: service.title, description: service.description, images: [service.quote.shareImage] } } : {})
   }
 }
@@ -46,7 +56,11 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   const service = services.find((item) => item.slug === params.slug)
   if (!service) notFound()
   const quote = service.quote
+  const isPickup = service.slug === pickupSlug
+  const { title, description } = isPickup ? pickupCopy : service
   const whatsappMessage = quote?.message ?? `Hola, quiero pedir presupuesto para ${service.shortTitle}`
+  const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`
+  const phoneHref = `tel:${site.phoneHref}`
   const faqs = quote?.faqs ?? [
     { question: `¿Cómo pedir presupuesto para ${service.shortTitle.toLowerCase()}?`, answer: 'Envía fotos por WhatsApp, indica localidad, volumen aproximado y acceso. Con esa información se puede orientar la valoración.' },
     { question: '¿El servicio está disponible 24 horas?', answer: 'Sí, se ofrece servicio 24 horas según disponibilidad, tipo de trabajo y zona.' },
@@ -56,23 +70,32 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   const related = services.filter((item) => item.slug !== service.slug).slice(0, 4)
   return (
     <main>
-      <JsonLd data={serviceSchema(service.title, service.description)} />
+      <JsonLd data={serviceSchema(title, description)} />
       <JsonLd data={faqSchema(faqs)} />
       <JsonLd data={breadcrumbSchema(crumbs)} />
-      <section className="service-hero">
+      <section className={isPickup ? `service-hero ${styles.pickupHero}` : 'service-hero'}>
         <img src={servicePhoto(service)} alt={quote ? '' : `${service.shortTitle} en Madrid`} className="service-hero-photo" />
         <div className="hero-shade" />
         <div className="container article service-hero-content">
           <Breadcrumbs items={crumbs} />
           <p className="eyebrow">{service.intent}</p>
-          <h1>{service.title}</h1>
-          <p className="lead">{service.description}</p>
+          <h1>{title}</h1>
+          <p className="lead">{description}</p>
+          {isPickup && (
+            <div className={`cta-row ${styles.pickupActions}`}>
+              <TrackedLink className="btn btn-primary" href={phoneHref} eventName="click_call" eventParams={pickupTracking}>{`Llamar ${site.phoneDisplay}`}</TrackedLink>
+              <TrackedLink className="btn btn-ghost" href={whatsappHref} target="_blank" rel="noopener noreferrer" eventName="click_whatsapp" eventParams={pickupTracking}>Enviar fotos por WhatsApp</TrackedLink>
+            </div>
+          )}
           <ul className="check-list">{service.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
           {quote && <p>{quote.instructions}</p>}
-          <div className="cta-row">
-            <a className="btn btn-primary" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`} target="_blank" rel="noopener noreferrer">{quote?.button ?? 'Enviar fotos por WhatsApp'}</a>
-            <a className="btn btn-ghost" href={`tel:${site.phoneHref}`}>Llamar {site.phoneDisplay}</a>
-          </div>
+          {!isPickup && (
+            <div className="cta-row">
+              <a className="btn btn-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">{quote?.button ?? 'Enviar fotos por WhatsApp'}</a>
+              <a className="btn btn-ghost" href={phoneHref}>Llamar {site.phoneDisplay}</a>
+            </div>
+          )}
+          {quote && <p><Link className={styles.pickupLink} href={`/${pickupSlug}`}>Ver la recogida de chatarra a domicilio</Link></p>}
         </div>
       </section>
       {quote ? (
