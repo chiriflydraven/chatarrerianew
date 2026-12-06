@@ -4,7 +4,7 @@ export const blogPosts = [
 {
   "slug": "que-comprar-para-una-mudanza",
   "title": "Qué comprar para preparar una mudanza sin gastar de más",
-  "description": "Qué cajas reutilizar, cuándo comprar cinta y qué medir antes de embalar muebles. Tres opciones para preparar tu mudanza.",
+  "description": "Qué cajas reutilizar, cómo etiquetarlas y qué medir antes de embalar muebles. Seis opciones para preparar tu mudanza.",
   "category": "Mudanzas y embalaje",
   "date": "2026-12-06",
   "updated": "2026-12-06",
@@ -43,13 +43,34 @@ export const blogPosts = [
       "query": "Bosch Professional cinta métrica 5 m",
       "use": "Mide marcos, giros y ascensor antes de mover muebles. Si una pieza va justa, comprueba también el fondo del rellano.",
       "source": "https://www.bosch-professional.com/es/es/cinta-metrica-de-5-m-professional-7867372-ocs-ac/"
+    },
+    {
+      "id": "edding-3000",
+      "label": "Rotulador permanente edding 3000",
+      "query": "edding 3000 rotulador permanente punta redonda",
+      "use": "Para marcar directamente el cartón. Escribe la habitación en dos caras y añade «abrir primero» en la caja de básicos.",
+      "source": "https://www.edding.com/es-es/productos/edding-3000-marcador-permanente/"
+    },
+    {
+      "id": "avery-l7163",
+      "label": "Etiquetas Avery Ultragrip L7163",
+      "query": "Avery Ultragrip L7163 etiquetas adhesivas",
+      "use": "Si haces un inventario en el ordenador, imprime códigos de caja antes de embalar. Comprueba el formato y la compatibilidad con tu impresora.",
+      "source": "https://www.avery.es/productos-ultragrip"
+    },
+    {
+      "id": "tesa-6300",
+      "label": "Dispensador de cinta tesa 6300",
+      "query": "tesa 6300 dispensador cinta embalaje",
+      "use": "Tiene sentido si precintas muchas cajas seguidas. Para unas pocas, puedes prescindir del dispensador y usar solo la cinta.",
+      "source": "https://www.tesa.com/es-es/industria/tesa-6300-06300.html"
     }
   ]
 },
 {
   "slug": "carretilla-plegable-o-vaciado-trastero",
   "title": "Carretilla plegable o recogida profesional: qué compensa para vaciar un trastero",
-  "description": "Cuándo te compensa usar una carretilla plegable y cuándo pedir una valoración de vaciado. Dos opciones para preparar la retirada.",
+  "description": "Cuándo usar una carretilla y cuándo pedir una valoración de vaciado. Cuatro herramientas para preparar un trastero.",
   "category": "Vaciado de trasteros",
   "date": "2026-12-06",
   "updated": "2026-12-06",
@@ -81,6 +102,20 @@ export const blogPosts = [
       "query": "Beurer LS 06 balanza equipaje",
       "use": "Báscula de equipaje para comprobar el peso de una bolsa con asa que puedas levantar cómodamente. No está pensada para pesar muebles.",
       "source": "https://www.beurer.com/es/p/73212/"
+    },
+    {
+      "id": "wolfcraft-ft350b",
+      "label": "Plataforma para muebles Wolfcraft FT 350 B",
+      "query": "Wolfcraft FT 350 B plataforma para muebles",
+      "use": "Para apoyar piezas estables y desplazarlas en horizontal por suelo liso. No la uses en escaleras ni para resolver por tu cuenta una carga difícil de controlar.",
+      "source": "https://www.wolfcraft.com/es/proyectos/transporte-y-mudanza/sistemas-de-transporte"
+    },
+    {
+      "id": "ledlenser-hf4r-core",
+      "label": "Frontal Ledlenser HF4R Core",
+      "query": "Ledlenser HF4R Core linterna frontal",
+      "use": "Para ver las etiquetas y el suelo sin ocupar una mano. Si el recorrido no se puede iluminar bien, deja el traslado para otro momento.",
+      "source": "https://ledlenser.com/media/84/97/fd/1727314907/1J12A0503_HF4R-Core_38x35cm_QUG_20230306.pdf"
     }
   ]
 },

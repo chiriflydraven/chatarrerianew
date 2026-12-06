@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...zones.map((zone) => ({ path: `zonas/${zone.slug}`, priority: 0.84, changeFrequency: 'monthly' as Frequency })),
     ...materials.map((material) => ({ path: `compra-metales/${material.slug}`, priority: 0.82, changeFrequency: 'monthly' as Frequency })),
     { path: 'blog', priority: 0.78, changeFrequency: 'weekly' },
+    { path: 'amazon', priority: 0.72, changeFrequency: 'weekly' },
     { path: 'guantes-chatarra', priority: 0.72, changeFrequency: 'monthly' },
     ...blogPosts.map((post) => ({ path: `blog/${post.slug}`, priority: 0.72, changeFrequency: 'monthly' as Frequency })),
     { path: 'aviso-legal', priority: 0.2, changeFrequency: 'yearly' },
