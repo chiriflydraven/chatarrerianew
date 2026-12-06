@@ -42,6 +42,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     <section><article className="container article">
       <h2>{guide.heading}</h2>
       {guide.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      {post.slug === 'carretilla-plegable-o-vaciado-trastero' && (
+        <p>Si hay muebles pesados, escaleras o demasiados bultos para hacerlo por tu cuenta, consulta nuestro <Link href="/vaciado-pisos-madrid">servicio de vaciado y retirada de muebles en Madrid</Link> para pedir presupuesto.</p>
+      )}
       <h2>Qué merece la pena comprar</h2>
       <p>Selección basada en las fichas del fabricante. Cada botón busca la referencia indicada en Amazon España: comprueba que el resultado coincide con el modelo.</p>
       <div className="cards affiliate-grid">{post.products.map((product) => {
