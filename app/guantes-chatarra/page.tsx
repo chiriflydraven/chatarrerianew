@@ -26,7 +26,8 @@ export default function Page() {
       <p>Selección basada en las fichas de los fabricantes, no en pruebas propias. Los botones abren una búsqueda del modelo exacto; revisa referencia y talla en la ficha que elijas.</p>
       <div className="cards affiliate-grid">{gloves.map((product) => <article className="card" key={product.id}>
         <h3>{product.name}</h3><p><strong>EN 388: {product.rating}</strong></p><p>{product.use}</p><p><a href={product.source}>Ficha del fabricante</a></p>
-        <TrackedLink className="btn btn-ghost" href={amazonSearchUrl(product.name)} target="_blank" rel="sponsored nofollow noopener noreferrer" eventName="click_affiliate" eventParams={{ affiliate: 'amazon', product_id: product.id, location: 'glove_guide' }}>Buscar en Amazon (enlace de afiliado)</TrackedLink>
+        <p className="muted" id={'affiliate-' + product.id}><strong>Publicidad:</strong> podemos recibir una comisión si compras desde este enlace.</p>
+        <TrackedLink className="btn btn-ghost" aria-describedby={'affiliate-' + product.id} href={amazonSearchUrl(product.name)} target="_blank" rel="sponsored nofollow noopener noreferrer" eventName="click_affiliate" eventParams={{ affiliate: 'amazon', product_id: product.id, location: 'glove_guide' }}>Ver en Amazon</TrackedLink>
       </article>)}</div>
       <h2>¿Necesitas retirar la chatarra?</h2>
       <p>Si el material es pesado, voluminoso o difícil de mover, cuéntanos qué hay y dónde está para valorar la recogida.</p>
