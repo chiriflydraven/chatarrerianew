@@ -35,6 +35,33 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     publisher: { '@type': 'Organization', name: site.name, url: site.url },
     mainEntityOfPage: `${site.url}/blog/${post.slug}`
   }
+  const guide = 'guide' in post ? post.guide : undefined
+  if (guide) return <main>
+    <JsonLd data={articleSchema} />
+    <section className="hero blog-hero"><div className="container article"><p className="eyebrow">{post.category}</p><h1>{post.title}</h1><p className="lead">{post.description}</p></div></section>
+    <section><article className="container article">
+      <h2>{guide.heading}</h2>
+      {guide.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      <h2>Qué merece la pena comprar</h2>
+      <p>Selección basada en las fichas del fabricante. Cada botón busca la referencia indicada en Amazon España: comprueba que el resultado coincide con el modelo.</p>
+      <div className="cards affiliate-grid">{post.products.map((product) => {
+        if (!('id' in product) || !('use' in product) || !('source' in product) || typeof product.id !== 'string' || typeof product.use !== 'string' || typeof product.source !== 'string') return null
+        return <article className="card" key={product.id}>
+          <h3>{product.label}</h3><p>{product.use}</p>
+          <p><a href={product.source}>Ficha del fabricante</a></p>
+          <p className="muted" id={'affiliate-' + product.id}><strong>Publicidad:</strong> podemos recibir una comisión si compras desde este enlace.</p>
+          <TrackedLink className="btn btn-ghost" href={amazonSearchUrl(product.query)} target="_blank" rel="sponsored nofollow noopener noreferrer" aria-describedby={'affiliate-' + product.id} eventName="click_affiliate" eventParams={{ affiliate: 'amazon', product_id: product.id, location: post.slug }}>Ver en Amazon</TrackedLink>
+        </article>
+      })}</div>
+      <h2>¿Prefieres ayuda con el vaciado?</h2>
+      <p>Envía una foto general, el municipio y si hay ascensor para que Daniel pueda valorar el trabajo.</p>
+      <div className="cta-row">
+        <TrackedLink className="btn btn-primary" href={'tel:' + site.phoneHref} eventName="click_call" eventParams={{ location: post.slug }}>Llamar al {site.phoneDisplay}</TrackedLink>
+        <TrackedLink className="btn btn-ghost" href={'https://wa.me/' + site.whatsapp} target="_blank" rel="noopener noreferrer" eventName="click_whatsapp" eventParams={{ location: post.slug }}>Pedir valoración por WhatsApp</TrackedLink>
+      </div>
+      <p><Link href={'/blog/' + guide.related}>{guide.relatedLabel}</Link></p>
+    </article></section>
+  </main>
   if (post.slug === 'cuanto-vale-el-cobre-usado-en-madrid') return <main>
     <JsonLd data={articleSchema} />
     <section className="hero"><div className="container article">
