@@ -1,6 +1,90 @@
 export const affiliateTag = 'chiriflydra02-21'
 
 export const blogPosts = [
+{
+  "slug": "que-comprar-para-una-mudanza",
+  "title": "Qué comprar para preparar una mudanza sin gastar de más",
+  "description": "Qué cajas reutilizar, cuándo comprar cinta y qué medir antes de embalar muebles. Tres opciones para preparar tu mudanza.",
+  "category": "Mudanzas y embalaje",
+  "date": "2026-12-06",
+  "updated": "2026-12-06",
+  "keywords": [
+    "qué comprar para una mudanza",
+    "cajas de mudanza",
+    "material de embalaje"
+  ],
+  "guide": {
+    "heading": "Empieza por lo que ya tienes",
+    "paragraphs": [
+      "Antes de pedir un kit, calcula cuántas cajas puedes reutilizar. Usa cajas pequeñas para libros y herramientas, y deja las grandes para ropa o textiles.",
+      "Etiqueta dos caras con la habitación y el contenido: podrás identificar cada caja aunque queden apiladas. Si conservas cajas de cartón, descarta las que estén húmedas o deformadas."
+    ],
+    "related": "carretilla-plegable-o-vaciado-trastero",
+    "relatedLabel": "Carretilla plegable o vaciado profesional"
+  },
+  "products": [
+    {
+      "id": "bankers-box-smoothmove-classic",
+      "label": "Bankers Box SmoothMove Classic",
+      "query": "Bankers Box SmoothMove Classic cajas mudanza",
+      "use": "Tiene asas y tapa desmontable; es una opción si quieres cajas que puedas montar sin cinta.",
+      "source": "https://www.fellowes.com/es/es/catalog/storage-and-organisation/resources/pg/faqs"
+    },
+    {
+      "id": "tesa-4124",
+      "label": "tesa Professional 4124",
+      "query": "tesa Professional 4124 cinta embalaje",
+      "use": "Cinta para cerrar cajas de cartón convencionales. No la necesitas si eliges cajas de montaje sin cinta.",
+      "source": "https://www.tesa.com/es-es/profesional/tesa-professional-4124-pvc-fuerte.html"
+    },
+    {
+      "id": "bosch-cinta-5m",
+      "label": "Bosch Professional, cinta métrica de 5 m",
+      "query": "Bosch Professional cinta métrica 5 m",
+      "use": "Mide marcos, giros y ascensor antes de mover muebles. Si una pieza va justa, comprueba también el fondo del rellano.",
+      "source": "https://www.bosch-professional.com/es/es/cinta-metrica-de-5-m-professional-7867372-ocs-ac/"
+    }
+  ]
+},
+{
+  "slug": "carretilla-plegable-o-vaciado-trastero",
+  "title": "Carretilla plegable o recogida profesional: qué compensa para vaciar un trastero",
+  "description": "Cuándo te compensa usar una carretilla plegable y cuándo pedir una valoración de vaciado. Dos opciones para preparar la retirada.",
+  "category": "Vaciado de trasteros",
+  "date": "2026-12-06",
+  "updated": "2026-12-06",
+  "keywords": [
+    "carretilla plegable para cajas",
+    "vaciar trastero",
+    "vaciado profesional"
+  ],
+  "guide": {
+    "heading": "Cuándo compensa hacerlo tú",
+    "paragraphs": [
+      "Si todo cabe en cajas y el recorrido es llano, una carretilla puede ahorrarte viajes. Antes de comprar, comprueba el ancho de las puertas y del ascensor.",
+      "Si hay escaleras, muebles pesados o un acceso complicado, pide una valoración antes de intentar moverlos. Separa primero los objetos que vas a conservar y deja despejado el paso."
+    ],
+    "related": "que-comprar-para-una-mudanza",
+    "relatedLabel": "Qué comprar para preparar una mudanza"
+  },
+  "products": [
+    {
+      "id": "wolfcraft-ts-600",
+      "label": "Wolfcraft TS 600",
+      "query": "wolfcraft TS 600 5505000 carretilla plegable",
+      "use": "Carretilla plegable para trasladar cajas por un recorrido despejado. Comprueba en la ficha el tamaño de la base y los límites del modelo.",
+      "source": "https://www.wolfcraft.com/fileadmin/users/redakteur/Produktkataloge/Katalog_2025/Main-Catalogue_PRO_SAL_CAT_es_S_2025-03.pdf#page=57"
+    },
+    {
+      "id": "beurer-ls-06",
+      "label": "Beurer LS 06",
+      "query": "Beurer LS 06 balanza equipaje",
+      "use": "Báscula de equipaje para comprobar el peso de una bolsa con asa que puedas levantar cómodamente. No está pensada para pesar muebles.",
+      "source": "https://www.beurer.com/es/p/73212/"
+    }
+  ]
+},
+
   {
     slug: 'mejores-guantes-para-manipular-chatarra',
     title: 'Mejores guantes para manipular chatarra y metales con seguridad',
