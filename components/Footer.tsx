@@ -34,6 +34,7 @@ export function Footer() {
           <p><Link href="/blog/cuanto-vale-el-cobre-usado-en-madrid">Precio del cobre usado</Link></p>
           <p><Link href="/blog/como-vender-chatarra-en-madrid">Vender chatarra en Madrid</Link></p>
           <p><Link href="/blog/retirada-electrodomesticos-viejos-madrid">Retirar electrodomésticos</Link></p>
+          <p>En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
           <h3>Legal</h3>
           <p><Link href="/aviso-legal">Aviso legal</Link></p>
           <p><Link href="/politica-privacidad">Privacidad</Link></p>
