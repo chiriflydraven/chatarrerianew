@@ -30,6 +30,7 @@ export default function Page() {
             <p className="lead">Pide presupuesto por WhatsApp para recogida de chatarra, compra de metales, vaciado de pisos, trasteros, naves, electrodomésticos, portes o mudanzas.</p>
             <ul className="contact-list">
               <li>Respuesta rápida por llamada o WhatsApp.</li>
+              <li>Correo de contacto: <a className="underline" href="mailto:daniel.jimenez.servicios@gmail.com">daniel.jimenez.servicios@gmail.com</a></li>
               <li>Servicio en San Fernando de Henares, Coslada y Madrid Este.</li>
               <li>Valoración según fotos, material, volumen, acceso y localidad.</li>
             </ul>
